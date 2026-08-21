@@ -1,0 +1,20 @@
+def hill_climbing():
+    current = 0
+
+    while True:
+        neighbors = [current - 1, current + 1]
+
+        next_state = max(neighbors, key=lambda x: x * x)
+
+        if next_state * next_state <= current * current:
+            break
+
+        current = next_state
+
+    return current, current * current
+
+
+result, value = hill_climbing()
+
+print("Best State:", result)
+print("Best Value:", value)
