@@ -1,0 +1,13 @@
+def beam_search(k=2):
+    states = [1, 2]
+
+    for _ in range(3):
+        states = sorted(
+            [x - 1 for x in states] + [x + 1 for x in states],
+            key=lambda x: x * x,
+            reverse=True
+        )[:k]
+
+    return states
+
+print("Best States:", beam_search())
