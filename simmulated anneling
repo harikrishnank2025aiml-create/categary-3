@@ -1,0 +1,12 @@
+import random, math
+
+x = 0
+T = 100
+
+for i in range(20):
+    y = x + random.choice([-1, 1])
+    if y > x or random.random() < math.exp((y-x)/T):
+        x = y
+    T *= 0.9
+
+print("Best State:", x)
